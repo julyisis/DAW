@@ -106,75 +106,37 @@ console.log("=== DESCRIPCIÓN DE ANIMALES ===");
 describer.describirTodos([perro, gato, vaca]);
 console.log("");
 
-// ==================== PARTE 6: ENUM CON VALORES SEMÁNTICOS ====================
 
-
-const enum DiasSemana {
-    LUNES,      // 0
-    MARTES,     // 1
-    MIERCOLES,  // 2
-    JUEVES,     // 3
-    VIERNES,    // 4
-    SABADO,     // 5
-    DOMINGO     // 6
+// ==================== PARTE 6====================
+enum DiasSemana {
+    LUNES,
+    MARTES,
+    MIERCOLES,
+    JUEVES,
+    VIERNES,
+    SABADO,
+    DOMINGO
 }
-
-
-function obtenerNombreDia(dia: DiasSemana): string {
-    const nombres = {
-        [DiasSemana.LUNES]: "Lunes",
-        [DiasSemana.MARTES]: "Martes",
-        [DiasSemana.MIERCOLES]: "Miércoles",
-        [DiasSemana.JUEVES]: "Jueves",
-        [DiasSemana.VIERNES]: "Viernes",
-        [DiasSemana.SABADO]: "Sábado",
-        [DiasSemana.DOMINGO]: "Domingo"
-    };
-    return nombres[dia];
+const nombresDias = ["Lunes","Martes","Miércoles","Jueves","Viernes","Sábado","Domingo"];
+for (let i = 0; i <= 6; i++){
+    console.log(nombresDias[i]); //TODOS LOS DIAS DE LA SEMANA 
 }
-
-// ==================== PARTE 7: UNION TYPES CON TYPE GUARD ====================
-
-
-type NumeroOString = number | string;
+    
 
 
-class VariableUnionManager {
-    private valor: NumeroOString;
-    
-    constructor(valorInicial: NumeroOString) {
-        this.valor = valorInicial;
-    }
-    
-    establecerValor(nuevoValor: NumeroOString): void {
-        this.valor = nuevoValor;
-    }
-    
-    obtenerValor(): NumeroOString {
-        return this.valor;
-    }
-    
-    
-    esString(): this is { valor: string } {
-        return typeof this.valor === "string";
-    }
-    
-    esNumero(): this is { valor: number } {
-        return typeof this.valor === "number";
-    }
-    
-    mostrar(): void {
-        console.log(`Valor actual: ${this.valor} (tipo: ${typeof this.valor})`);
-    }
-}
+console.log(nombresDias[DiasSemana.MIERCOLES]); // SOLO UN DIA ESPECIFICO
 
 
-const variableManager = new VariableUnionManager("Gallardo");
-console.log("=== VARIABLE UNION TYPE ===");
-variableManager.mostrar();
-variableManager.establecerValor(10);
-variableManager.mostrar();
-console.log("");
+
+
+//===============================Ejercicio 7====================================
+let variable: string | number;
+
+variable = "Messi";
+console.log(variable);
+
+variable = 10;
+console.log(variable);
 
 // ==================== PARTE 8: CLASE GENÉRICA MEJORADA ====================
 
@@ -239,9 +201,9 @@ class FilaGenerica<T> implements Fila<T> {
     
     private esAnimal(elemento: T): boolean {
         return elemento !== null && 
-               typeof elemento === 'object' && 
-               'nombre' in elemento &&
-               'gritar' in elemento;
+            typeof elemento === 'object' && 
+            'nombre' in elemento &&
+            'gritar' in elemento;
     }
     
     // Método utilitario para mostrar el estado (un extra util que podemos sacar)
